@@ -1,0 +1,6 @@
+BEGIN
+    LIST x;
+    x := NIL;
+    x := CONS(42, x);
+    WRITE(CAR(x))
+END

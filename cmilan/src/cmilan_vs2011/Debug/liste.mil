@@ -1,0 +1,18 @@
+BEGIN
+
+LIST x;
+LIST y;
+
+x := NIL;
+
+x := CONS(1, x);
+x := CONS(2, x);
+x := CONS(3, x);
+
+WRITE(CAR(x));
+
+y := CDR(x);
+
+WRITE(CAR(y));
+
+END

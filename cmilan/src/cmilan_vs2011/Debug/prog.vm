@@ -1,0 +1,23 @@
+statementList() - current token: 'LIST'
+statement() - current token: 'LIST'
+statementList() - after statement, token: ';'
+statementList() - more = 1
+statement() - current token: identifier
+statementList() - after statement, token: ';'
+statementList() - more = 1
+statement() - current token: identifier
+statementList() - after statement, token: ';'
+statementList() - more = 1
+statement() - current token: 'WRITE'
+statementList() - after statement, token: 'END'
+statementList() - more = 0
+0:	PUSH	0
+1:	STORE	0
+2:	PUSH	42
+3:	LOAD	0
+4:	CONS
+5:	STORE	0
+6:	LOAD	0
+7:	CAR
+8:	PRINT
+9:	STOP
