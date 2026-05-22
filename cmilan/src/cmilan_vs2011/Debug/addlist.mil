@@ -1,0 +1,8 @@
+BEGIN
+    LIST l;
+    l := NIL;
+    l := CONS(10, l);
+    l := CONS(20, l);
+    l := CONS(30, l);
+    WRITE(CAR(l))
+END

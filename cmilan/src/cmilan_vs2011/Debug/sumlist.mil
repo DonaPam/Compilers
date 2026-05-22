@@ -1,0 +1,3 @@
+BEGIN
+    WRITE(42)
+END

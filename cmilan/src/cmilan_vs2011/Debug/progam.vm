@@ -1,0 +1,8 @@
+0:  PUSH 42
+1:  PUSH 10
+2:  CONS
+3:  CAR
+4:  PRINT      
+5:  CDR
+6:  PRINT      
+7:  STOP

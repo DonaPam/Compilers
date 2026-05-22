@@ -1,0 +1,18 @@
+BEGIN
+    LIST l;
+    LIST temp;
+    minval := 0;
+    l := CONS(15, CONS(42, CONS(7, CONS(33, CONS(28, NIL)))));
+    temp := l;
+    minval := CAR(temp);
+    temp := CDR(temp);
+    
+    WHILE NULL(temp) = 0 DO
+        IF CAR(temp) < minval THEN
+            minval := CAR(temp)
+        FI;
+        temp := CDR(temp)
+    OD;
+    
+    WRITE(minval)
+END

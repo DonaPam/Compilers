@@ -1,5 +1,12 @@
 BEGIN
-  IF 1 2 THEN WRITE(n) ELSE WRITE(2) FI;
-  X := Y + 1;
-  WRITE (X +)
+    LIST l;
+    LIST temp;
+    
+    l := CONS(5, CONS(4, CONS(3, CONS(2, CONS(1, NIL)))));
+    
+    temp := l;
+    WHILE NULL(temp) = 0 DO
+        WRITE(CAR(temp));
+        temp := CDR(temp)
+    OD
 END

@@ -1,0 +1,9 @@
+BEGIN
+    LIST l;
+    l := NIL;
+    IF NULL(l) THEN
+        WRITE(1)
+    ELSE
+        WRITE(0)
+    FI
+END

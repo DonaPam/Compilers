@@ -1,353 +1,490 @@
 #include "parser.h"
 #include <sstream>
 
-//Выполняем синтаксический разбор блока program. Если во время разбора не обнаруживаем 
-//никаких ошибок, то выводим последовательность команд стек-машины
 void Parser::parse()
 {
-	program(); 
-	if(!error_) {
-		codegen_->flush();
-	}
+    program();
+
+    if (!error_) {
+        codegen_->flush();
+    }
 }
 
 void Parser::program()
 {
-	mustBe(T_BEGIN);
-	statementList();
-	mustBe(T_END);
-	codegen_->emit(STOP);
+    mustBe(T_BEGIN);
+    statementList();
+    mustBe(T_END);
+
+    codegen_->emit(STOP);
 }
 
 void Parser::statementList()
 {
-	statement();
+    while (true) {
 
-	while (match(T_SEMICOLON)) {
+        // Fin de bloc
+        if (see(T_END) || see(T_OD) || see(T_ELSE) || see(T_FI)) {
+            break;
+        }
 
-		if (see(T_END) ||
-			see(T_OD) ||
-			see(T_ELSE) ||
-			see(T_FI))
-		{
-			break;
-		}
+        statement();
 
-		statement();
-	}
+        // ';' optionnel avant END/OD/ELSE/FI
+        if (see(T_SEMICOLON)) {
+            next();
+        }
+        else if (!see(T_END) && !see(T_OD)
+            && !see(T_ELSE) && !see(T_FI)) {
+
+            reportError("';' expected");
+            break;
+        }
+    }
 }
 
 void Parser::statement()
 {
-	cout << "statement() - current token: " << tokenToString(scanner_->token()) << endl;
-	// Если встречаем переменную, то запоминаем ее адрес или добавляем новую если не встретили. 
-	// Следующей лексемой должно быть присваивание. Затем идет блок expression, который возвращает значение на вершину стека.
-	// Записываем это значение по адресу нашей переменной
-	// Déclaration d'une variable de type LIST
-	if (match(T_LIST)) {
+    //
+    // LIST declaration
+    //
+    if (see(T_LIST)) {
 
-		string varName = scanner_->getStringValue();
+        next(); // consomme LIST
 
-		mustBe(T_IDENTIFIER);
+        if (!see(T_IDENTIFIER)) {
+            reportError("identifier expected");
+            return;
+        }
 
-		findOrAddVariable(varName);
+        string varName = scanner_->getStringValue();
+        mustBe(T_IDENTIFIER);
 
-		return;
-	}
-	else if (see(T_IDENTIFIER)) {
-		string varName = scanner_->getStringValue();
-		int varAddress = findOrAddVariable(varName);
-		next();
-		mustBe(T_ASSIGN);
+        findOrAddVariable(varName);
+        return;
+    }
 
-		// Vérifier si c'est NIL
-		if (see(T_NIL)) {
-			next();
-			codegen_->emit(PUSH, 0);  // NIL = 0
-			codegen_->emit(STORE, varAddress);
-		}
-		// Vérifier si c'est CONS(...)
-		else if (see(T_CONS)) {
-			next();
-			mustBe(T_LPAREN);
-			expression();  // valeur à insérer
-			mustBe(T_COMMA);
-			string listName = scanner_->getStringValue();
-			mustBe(T_IDENTIFIER);
-			int listAddr = findOrAddVariable(listName);
-			codegen_->emit(LOAD, listAddr);  // charge la liste existante
-			mustBe(T_RPAREN);
-			codegen_->emit(CONS);
-			codegen_->emit(STORE, varAddress);
-		}
-		else {
-			expression();
-			codegen_->emit(STORE, varAddress);
-		}
-	}
-	// Если встретили IF, то затем должно следовать условие. На вершине стека лежит 1 или 0 в зависимости от выполнения условия.
-	// Затем зарезервируем место для условного перехода JUMP_NO к блоку ELSE (переход в случае ложного условия). Адрес перехода
-	// станет известным только после того, как будет сгенерирован код для блока THEN.
-	else if(match(T_IF)) {
-		relation();
-		
-		int jumpNoAddress = codegen_->reserve();
+    //
+    // Assignment
+    //
+    if (see(T_IDENTIFIER)) {
 
-		mustBe(T_THEN);
-		statementList();
-		if(match(T_ELSE)) {
-		//Если есть блок ELSE, то чтобы не выполнять его в случае выполнения THEN, 
-		//зарезервируем место для команды JUMP в конец этого блока
-			int jumpAddress = codegen_->reserve();
-		//Заполним зарезервированное место после проверки условия инструкцией перехода в начало блока ELSE.
-			codegen_->emitAt(jumpNoAddress, JUMP_NO, codegen_->getCurrentAddress());
-			statementList();
-		//Заполним второй адрес инструкцией перехода в конец условного блока ELSE.
-			codegen_->emitAt(jumpAddress, JUMP, codegen_->getCurrentAddress());
-		}
-		else {
-		//Если блок ELSE отсутствует, то в зарезервированный адрес после проверки условия будет записана
-		//инструкция условного перехода в конец оператора IF...THEN
-			codegen_->emitAt(jumpNoAddress, JUMP_NO, codegen_->getCurrentAddress());
-		}
+        string varName = scanner_->getStringValue();
+        int varAddress = findOrAddVariable(varName);
 
-		mustBe(T_FI);
-	}
+        mustBe(T_IDENTIFIER);
+        mustBe(T_ASSIGN);
 
-	else if(match(T_WHILE)) {
-		//запоминаем адрес начала проверки условия.
-		int conditionAddress = codegen_->getCurrentAddress();
-		relation();
-		//резервируем место под инструкцию условного перехода для выхода из цикла.
-		int jumpNoAddress = codegen_->reserve();
-		mustBe(T_DO);
-		statementList();
-		mustBe(T_OD);
-		//переходим по адресу проверки условия
-		codegen_->emit(JUMP, conditionAddress);
-		//заполняем зарезервированный адрес инструкцией условного перехода на следующий за циклом оператор.
-		codegen_->emitAt(jumpNoAddress, JUMP_NO, codegen_->getCurrentAddress());
-	}
-	else if(match(T_WRITE)) {
-		mustBe(T_LPAREN);
-		expression();
-		mustBe(T_RPAREN);
-		codegen_->emit(PRINT);
-	}
-	else {
-		reportError("statement expected.");
-	}
+        // NIL
+        if (see(T_NIL)) {
+
+            next();
+
+            codegen_->emit(PUSH, 0);
+            codegen_->emit(STORE, varAddress);
+        }
+        else {
+
+            expression();
+            codegen_->emit(STORE, varAddress);
+        }
+
+        return;
+    }
+
+    //
+    // IF
+    //
+    if (match(T_IF)) {
+
+        relation();
+
+        int jumpNoAddress = codegen_->reserve();
+
+        mustBe(T_THEN);
+
+        statementList();
+
+        if (match(T_ELSE)) {
+
+            int jumpAddress = codegen_->reserve();
+
+            codegen_->emitAt(
+                jumpNoAddress,
+                JUMP_NO,
+                codegen_->getCurrentAddress()
+            );
+
+            statementList();
+
+            codegen_->emitAt(
+                jumpAddress,
+                JUMP,
+                codegen_->getCurrentAddress()
+            );
+        }
+        else {
+
+            codegen_->emitAt(
+                jumpNoAddress,
+                JUMP_NO,
+                codegen_->getCurrentAddress()
+            );
+        }
+
+        mustBe(T_FI);
+
+        return;
+    }
+
+    //
+    // WHILE
+    //
+    if (match(T_WHILE)) {
+
+        int conditionAddress = codegen_->getCurrentAddress();
+
+        relation();
+
+        int jumpNoAddress = codegen_->reserve();
+
+        mustBe(T_DO);
+
+        statementList();
+
+        mustBe(T_OD);
+
+        codegen_->emit(JUMP, conditionAddress);
+
+        codegen_->emitAt(
+            jumpNoAddress,
+            JUMP_NO,
+            codegen_->getCurrentAddress()
+        );
+
+        return;
+    }
+
+    //
+    // WRITE
+    //
+    if (match(T_WRITE)) {
+
+        mustBe(T_LPAREN);
+
+        expression();
+
+        mustBe(T_RPAREN);
+
+        codegen_->emit(PRINT);
+
+        return;
+    }
+
+    reportError("statement expected.");
 }
 
 void Parser::expression()
 {
+    term();
 
-	 /*
-         Арифметическое выражение описывается следующими правилами: <expression> -> <term> | <term> + <term> | <term> - <term>
-         При разборе сначала смотрим первый терм, затем анализируем очередной символ. Если это '+' или '-', 
-		 удаляем его из потока и разбираем очередное слагаемое (вычитаемое). Повторяем проверку и разбор очередного 
-		 терма, пока не встретим за термом символ, отличный от '+' и '-'
-     */
+    while (see(T_ADDOP)) {
 
-	term();
-	while(see(T_ADDOP)) {
-		Arithmetic op = scanner_->getArithmeticValue();
-		next();
-		term();
+        Arithmetic op = scanner_->getArithmeticValue();
 
-		if(op == A_PLUS) {
-			codegen_->emit(ADD);
-		}
-		else {
-			codegen_->emit(SUB);
-		}
-	}
+        next();
+
+        term();
+
+        if (op == A_PLUS) {
+            codegen_->emit(ADD);
+        }
+        else {
+            codegen_->emit(SUB);
+        }
+    }
 }
 
 void Parser::term()
 {
-	 /*  
-		 Терм описывается следующими правилами: <expression> -> <factor> | <factor> + <factor> | <factor> - <factor>
-         При разборе сначала смотрим первый множитель, затем анализируем очередной символ. Если это '*' или '/', 
-		 удаляем его из потока и разбираем очередное слагаемое (вычитаемое). Повторяем проверку и разбор очередного 
-		 множителя, пока не встретим за ним символ, отличный от '*' и '/' 
-	*/
-	factor();
-	while(see(T_MULOP)) {
-		Arithmetic op = scanner_->getArithmeticValue();
-		next();
-		factor();
+    factor();
 
-		if(op == A_MULTIPLY) {
-			codegen_->emit(MULT);
-		}
-		else {
-			codegen_->emit(DIV);
-		}
-	}
+    while (see(T_MULOP)) {
+
+        Arithmetic op = scanner_->getArithmeticValue();
+
+        next();
+
+        factor();
+
+        if (op == A_MULTIPLY) {
+            codegen_->emit(MULT);
+        }
+        else {
+            codegen_->emit(DIV);
+        }
+    }
 }
 
 void Parser::factor()
 {
-	// CAR(list)
-	if (match(T_CAR)) {
-		mustBe(T_LPAREN);
+    //
+    // CAR(factor)   -- FIX: accepte un factor complet, pas juste un identifiant
+    //
+    if (see(T_CAR)) {
 
-		string listName = scanner_->getStringValue();
-		mustBe(T_IDENTIFIER);
+        next();
 
-		int addr = findOrAddVariable(listName);
+        mustBe(T_LPAREN);
 
-		codegen_->emit(LOAD, addr);
-		codegen_->emit(CAR);
+        factor(); // permet CAR(CDR(l)), CAR(CONS(...)), etc.
 
-		mustBe(T_RPAREN);
-	}
+        codegen_->emit(CAR);
 
-	// CDR(list)
-	else if (match(T_CDR)) {
-		mustBe(T_LPAREN);
+        mustBe(T_RPAREN);
 
-		string listName = scanner_->getStringValue();
-		mustBe(T_IDENTIFIER);
+        return;
+    }
 
-		int addr = findOrAddVariable(listName);
+    //
+    // CDR(factor)   -- FIX: idem
+    //
+    if (see(T_CDR)) {
 
-		codegen_->emit(LOAD, addr);
-		codegen_->emit(CDR);
+        next();
 
-		mustBe(T_RPAREN);
-	}
+        mustBe(T_LPAREN);
 
-	// NULL(list)
-	else if (match(T_NULL)) {
-		mustBe(T_LPAREN);
+        factor(); // permet CDR(CDR(l)), etc.
 
-		string listName = scanner_->getStringValue();
-		mustBe(T_IDENTIFIER);
+        codegen_->emit(CDR);
 
-		int addr = findOrAddVariable(listName);
+        mustBe(T_RPAREN);
 
-		codegen_->emit(LOAD, addr);
-		codegen_->emit(ISNIL);
+        return;
+    }
 
-		mustBe(T_RPAREN);
-	}
+    //
+    // NULL(list)
+    //
+    if (see(T_NULL)) {
 
-	else if (see(T_NUMBER)) {
-		int value = scanner_->getIntValue();
-		next();
+        next();
 
-		codegen_->emit(PUSH, value);
-	}
+        mustBe(T_LPAREN);
 
-	else if (see(T_IDENTIFIER)) {
-		int varAddress = findOrAddVariable(scanner_->getStringValue());
+        if (!see(T_IDENTIFIER)) {
+            reportError("identifier expected");
+            return;
+        }
 
-		next();
+        string listName = scanner_->getStringValue();
+        int addr = findOrAddVariable(listName);
 
-		codegen_->emit(LOAD, varAddress);
-	}
+        mustBe(T_IDENTIFIER);
 
-	else if (see(T_ADDOP) &&
-		scanner_->getArithmeticValue() == A_MINUS) {
+        codegen_->emit(LOAD, addr);
+        codegen_->emit(ISNIL);
 
-		next();
+        mustBe(T_RPAREN);
 
-		factor();
+        return;
+    }
 
-		codegen_->emit(INVERT);
-	}
+    //
+    // CONS(value, list)
+    //
+    if (see(T_CONS)) {
 
-	else if (match(T_LPAREN)) {
-		expression();
+        next();
 
-		mustBe(T_RPAREN);
-	}
+        mustBe(T_LPAREN);
 
-	else if (match(T_READ)) {
-		codegen_->emit(INPUT);
-	}
+        // premier argument
+        expression();
 
-	else {
-		reportError("expression expected.");
-	}
+        mustBe(T_COMMA);
+
+        // second argument
+        expression();
+
+        mustBe(T_RPAREN);
+
+        codegen_->emit(CONS);
+
+        return;
+    }
+
+    //
+    // Number
+    //
+    if (see(T_NUMBER)) {
+
+        int value = scanner_->getIntValue();
+
+        next();
+
+        codegen_->emit(PUSH, value);
+
+        return;
+    }
+
+    //
+    // NIL
+    //
+    if (see(T_NIL)) {
+
+        next();
+
+        codegen_->emit(PUSH, 0);
+
+        return;
+    }
+
+    //
+    // Variable
+    //
+    if (see(T_IDENTIFIER)) {
+
+        int varAddress =
+            findOrAddVariable(scanner_->getStringValue());
+
+        next();
+
+        codegen_->emit(LOAD, varAddress);
+
+        return;
+    }
+
+    //
+    // Unary minus
+    //
+    if (see(T_ADDOP)
+        && scanner_->getArithmeticValue() == A_MINUS) {
+
+        next();
+
+        factor();
+
+        codegen_->emit(INVERT);
+
+        return;
+    }
+
+    //
+    // ( expression )
+    //
+    if (match(T_LPAREN)) {
+
+        expression();
+
+        mustBe(T_RPAREN);
+
+        return;
+    }
+
+    //
+    // READ
+    //
+    if (match(T_READ)) {
+
+        codegen_->emit(INPUT);
+
+        return;
+    }
+
+    reportError("expression expected.");
 }
+
 void Parser::relation()
 {
-	//Условие сравнивает два выражения по какому-либо из знаков. Каждый знак имеет свой номер. В зависимости от 
-	//результата сравнения на вершине стека окажется 0 или 1.
-	expression();
-	if(see(T_CMP)) {
-		Cmp cmp = scanner_->getCmpValue();
-		next();
-		expression();
-		switch(cmp) {
-			//для знака "=" - номер 0
-			case C_EQ:
-				codegen_->emit(COMPARE, 0);
-				break;
-			//для знака "!=" - номер 1
-			case C_NE:
-				codegen_->emit(COMPARE, 1);
-				break;
-			//для знака "<" - номер 2
-			case C_LT:
-				codegen_->emit(COMPARE, 2);
-				break;
-			//для знака ">" - номер 3
-			case C_GT:
-				codegen_->emit(COMPARE, 3);
-				break;
-			//для знака "<=" - номер 4
-			case C_LE:
-				codegen_->emit(COMPARE, 4);
-				break;
-			//для знака ">=" - номер 5
-			case C_GE:
-				codegen_->emit(COMPARE, 5);
-				break;
-		};
-	}
-	else {
-		reportError("comparison operator expected.");
-	}
+    expression();
+
+    // FIX: le comparateur est optionnel.
+    // Si NULL(l) ou une expression booleenne est utilisee seule
+    // (ex: IF NULL(l) THEN, WHILE NULL(l) = 0 DO),
+    // la valeur laissee sur la pile sert directement de condition.
+    if (see(T_CMP)) {
+
+        Cmp cmp = scanner_->getCmpValue();
+
+        next();
+
+        expression();
+
+        switch (cmp) {
+
+        case C_EQ:
+            codegen_->emit(COMPARE, 0);
+            break;
+
+        case C_NE:
+            codegen_->emit(COMPARE, 1);
+            break;
+
+        case C_LT:
+            codegen_->emit(COMPARE, 2);
+            break;
+
+        case C_GT:
+            codegen_->emit(COMPARE, 3);
+            break;
+
+        case C_LE:
+            codegen_->emit(COMPARE, 4);
+            break;
+
+        case C_GE:
+            codegen_->emit(COMPARE, 5);
+            break;
+        }
+    }
+    // Pas d'erreur si pas de comparateur :
+    // l'expression elle-meme est la condition (ex: NULL(l) retourne 0 ou 1).
 }
 
 int Parser::findOrAddVariable(const string& var)
 {
-	VarTable::iterator it = variables_.find(var);
-	if(it == variables_.end()) {
-		variables_[var] = lastVar_;
-		return lastVar_++;
-	}
-	else {
-		return it->second;
-	}
+    VarTable::iterator it = variables_.find(var);
+
+    if (it == variables_.end()) {
+
+        variables_[var] = lastVar_;
+
+        return lastVar_++;
+    }
+    else {
+
+        return it->second;
+    }
 }
 
 void Parser::mustBe(Token t)
 {
-	if(!match(t)) {
-		error_ = true;
+    if (!match(t)) {
 
-		// Подготовим сообщение об ошибке
-		std::ostringstream msg;
-		msg << tokenToString(scanner_->token()) << " found while " << tokenToString(t) << " expected.";
-		reportError(msg.str());
+        error_ = true;
 
-		// Попытка восстановления после ошибки.
-		recover(t);
-	}
+        std::ostringstream msg;
+
+        msg << tokenToString(scanner_->token())
+            << " found while "
+            << tokenToString(t)
+            << " expected.";
+
+        reportError(msg.str());
+
+        recover(t);
+    }
 }
 
 void Parser::recover(Token t)
 {
-	while(!see(t) && !see(T_EOF)) {
-		next();
-	}
+    while (!see(t) && !see(T_EOF)) {
+        next();
+    }
 
-	if(see(t)) {
-		next();
-	}
+    if (see(t)) {
+        next();
+    }
 }

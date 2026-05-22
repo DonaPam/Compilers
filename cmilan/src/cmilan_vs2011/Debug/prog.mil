@@ -1,0 +1,15 @@
+statement() - current token: identifier
+statement() - current token: identifier
+statement() - current token: identifier
+statement() - current token: 'WRITE'
+0:	PUSH	1
+1:	STORE	0
+2:	PUSH	2
+3:	STORE	1
+4:	LOAD	0
+5:	LOAD	1
+6:	ADD
+7:	STORE	2
+8:	LOAD	2
+9:	PRINT
+10:	STOP

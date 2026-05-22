@@ -3,25 +3,31 @@
   "WorkspaceRootPath": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\cmilan_vs2011\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\pamel\\AppData\\Local\\Temp\\871841fc-1521-4a7c-a060-0c75e17370fe_cmilan(1).zip.0fe\\cmilan\\src\\codegen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{1D542465-2019-4442-864E-DC785FA067A8}|cmilan_vs2011.vcxproj|C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\pamel\\Downloads\\vm(1)\\vm\\vm\\vm.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\pamel\\compilers\\codegen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
@@ -34,7 +40,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,85 +52,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "scanner.cpp",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp",
-              "RelativeDocumentMoniker": "..\\scanner.cpp",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp",
-              "RelativeToolTip": "..\\scanner.cpp",
-              "ViewState": "AgIAANAAAAAAAAAAAADwv/kAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-05-15T15:38:18.877Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "scanner.h",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.h",
-              "RelativeDocumentMoniker": "..\\scanner.h",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.h",
-              "RelativeToolTip": "..\\scanner.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-05-15T15:37:34.359Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "parser.cpp",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp",
-              "RelativeDocumentMoniker": "..\\parser.cpp",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp",
-              "RelativeToolTip": "..\\parser.cpp",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-05-15T15:31:19.872Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "codegen.cpp",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp",
-              "RelativeDocumentMoniker": "..\\codegen.cpp",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp",
-              "RelativeToolTip": "..\\codegen.cpp",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGgAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-05-15T15:29:22.21Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "parser.h",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.h",
-              "RelativeDocumentMoniker": "..\\parser.h",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.h",
-              "RelativeToolTip": "..\\parser.h",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAowHcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-05-15T15:25:55.809Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
               "Title": "codegen.h",
-              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h",
-              "RelativeDocumentMoniker": "..\\codegen.h",
-              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h",
-              "RelativeToolTip": "..\\codegen.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\pamel\\AppData\\Local\\Temp\\871841fc-1521-4a7c-a060-0c75e17370fe_cmilan(1).zip.0fe\\cmilan\\src\\codegen.h",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\871841fc-1521-4a7c-a060-0c75e17370fe_cmilan(1).zip.0fe\\cmilan\\src\\codegen.h",
+              "ToolTip": "C:\\Users\\pamel\\AppData\\Local\\Temp\\871841fc-1521-4a7c-a060-0c75e17370fe_cmilan(1).zip.0fe\\cmilan\\src\\codegen.h [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\871841fc-1521-4a7c-a060-0c75e17370fe_cmilan(1).zip.0fe\\cmilan\\src\\codegen.h [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-05-14T13:53:36.738Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-15T17:01:25.569Z",
+              "EditorCaption": " [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
+              "Title": "vm.h",
+              "DocumentMoniker": "C:\\Users\\pamel\\Downloads\\vm(1)\\vm\\vm\\vm.h",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\Downloads\\vm(1)\\vm\\vm\\vm.h",
+              "ToolTip": "C:\\Users\\pamel\\Downloads\\vm(1)\\vm\\vm\\vm.h",
+              "RelativeToolTip": "..\\..\\..\\..\\Downloads\\vm(1)\\vm\\vm\\vm.h",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-15T16:51:26.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "codegen.h",
               "DocumentMoniker": "C:\\Users\\pamel\\compilers\\codegen.h",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\compilers\\codegen.h",
@@ -132,12 +84,86 @@
               "RelativeToolTip": "..\\..\\..\\..\\compilers\\codegen.h",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAACAAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-05-15T15:23:43.277Z",
+              "WhenOpened": "2026-05-15T15:23:43.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "parser.cpp",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp",
+              "RelativeDocumentMoniker": "..\\parser.cpp",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.cpp",
+              "RelativeToolTip": "..\\parser.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOkBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-15T15:31:19.872Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "codegen.cpp",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp",
+              "RelativeDocumentMoniker": "..\\codegen.cpp",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.cpp",
+              "RelativeToolTip": "..\\codegen.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAI8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-15T15:29:22.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "codegen.h",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h",
+              "RelativeDocumentMoniker": "..\\codegen.h",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\codegen.h",
+              "RelativeToolTip": "..\\codegen.h",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-14T13:53:36.738Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "scanner.cpp",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp",
+              "RelativeDocumentMoniker": "..\\scanner.cpp",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.cpp",
+              "RelativeToolTip": "..\\scanner.cpp",
+              "ViewState": "AgIAAMYAAAAAAAAAAADwv/kAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-05-15T15:38:18.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "scanner.h",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.h",
+              "RelativeDocumentMoniker": "..\\scanner.h",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\scanner.h",
+              "RelativeToolTip": "..\\scanner.h",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACcAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-15T15:37:34.359Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "parser.h",
+              "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.h",
+              "RelativeDocumentMoniker": "..\\parser.h",
+              "ToolTip": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\parser.h",
+              "RelativeToolTip": "..\\parser.h",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAACsAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-05-15T15:25:55.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "main.cpp",
               "DocumentMoniker": "C:\\Users\\pamel\\cmilan\\cmilan\\src\\main.cpp",
               "RelativeDocumentMoniker": "..\\main.cpp",
@@ -145,8 +171,7 @@
               "RelativeToolTip": "..\\main.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-05-14T13:31:39.352Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-14T13:31:39.352Z"
             }
           ]
         }

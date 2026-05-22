@@ -1,0 +1,22 @@
+BEGIN
+    LIST l;
+    LIST temp;
+    LIST result;
+    l := CONS(1, CONS(2, CONS(3, CONS(4, CONS(5, NIL)))));
+    result := NIL;
+    temp := l;
+    WHILE NULL(temp) = 0 DO
+        result := CONS(CAR(temp), result);
+        temp := CDR(temp)
+    OD;
+    temp := result;
+   
+    WHILE NULL(temp) = 0 DO
+        WRITE(CAR(temp));
+        temp := CDR(temp);
+        IF NULL(temp) = 0 THEN
+            
+        FI
+    OD;
+    
+END
